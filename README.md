@@ -107,3 +107,28 @@ All numbers in the accompanying manuscript's Sections 4.5 and 4.6 regenerate fro
 | `figure5_law_bounds.py` | Figures 4 and 5 | `figures/figure4_law.*`, `figure5_bounds.*` | none |
 
 `phase10_latent_closure.py` uses a third-party model that is not redistributed here; the autoencoder is the authors' published one and nothing was trained by us.
+
+## Additions in v1.5 (2 Dec 2026): a parameter-free closure constant and its extensions
+
+Sections 4.7 to 4.9 of the accompanying manuscript regenerate from these scripts and results. Each
+experiment's rule was written to the pre-registration named in its row, in `prereg/`, before the run.
+As for v1.3 and v1.4, this plan was not lodged in an external registry, so it is internally
+pre-specified only. The synthetic grids are simulations and are labelled as such in each script's
+docstring; the PDB parts use real coordinates.
+
+| Script | What it does | Output (`results/`) | Pre-registration | Seed |
+|---|---|---|---|---|
+| `phase14_parameterfree_c.py` | Tests whether the regime law's fitted constant is derivable: `share = r / (r + sqrt(1 - rho))` with the constant read off the structure and nothing fitted, on a synthetic grid and on the PDB macrocycle population | `phase14_identity.csv`, `phase14_pdb_identity.csv` | `PREREGISTRATION_parameterfree_02Dec2026.md` (RC1-RC6) | 20261213 |
+| `phase19_m_restraint_identity.py` | The same identity for m simultaneous restraints, and for a general pairwise potential with each harmonic force magnitude replaced by `abs(phi'(d))`; includes the closed-form `lambda*` check | `phase19_m_restraint_identity.csv`, `phase19_lam_star.csv` | `PREREGISTRATION_m_restraint_02Dec2026.md` (RM1-RM6) | 20261217, 20261218 |
+| `phase20_all_terms.py` | How tight the two-term expression is as a bound once the angle and steric terms are on, and whether the all-terms share is itself closed form | `phase20_all_terms.csv`, `phase20_all_terms_pdb.csv` | `PREREGISTRATION_all_terms_02Dec2026.md` (RA1-RA5) | 20261219 |
+
+```
+python3 scripts/phase14_parameterfree_c.py [--procs 4] [--pdb-dir <directory of .ent files>]
+python3 scripts/phase19_m_restraint_identity.py [--procs 4]
+python3 scripts/phase20_all_terms.py [--procs 4] [--pdb-dir <directory of .ent files>]
+```
+
+`phase14_parameterfree_c.py` and `phase20_all_terms.py` take the same directory of `.ent` files as
+the earlier phases and read the structure list from `results/phase9_pdb_population.csv`; without
+`--pdb-dir` only the synthetic parts run. The three scripts import from `phase1_closure.py`,
+`phase5_theory_v2_schedule.py` and each other, so they are run from `scripts/`.

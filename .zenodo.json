@@ -1,7 +1,8 @@
 {
   "title": "MacroPPI-Bench: data and code for \"Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test\"",
   "upload_type": "dataset",
-  "version": "1.4",
+  "version": "1.5",
+  "publication_date": "2026-12-02",
   "license": "cc-by-4.0",
   "access_right": "open",
   "creators": [
