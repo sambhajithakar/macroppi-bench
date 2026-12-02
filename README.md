@@ -1,4 +1,4 @@
-# MacroPPI-Bench v1.2 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
+# MacroPPI-Bench v1.5 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23370597.svg)](https://doi.org/10.5281/zenodo.23370597)
 
