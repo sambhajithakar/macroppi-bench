@@ -1,4 +1,4 @@
-# MacroPPI-Bench v1.5 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
+# MacroPPI-Bench v1.6 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23370597.svg)](https://doi.org/10.5281/zenodo.23370597)
 
@@ -132,3 +132,25 @@ python3 scripts/phase20_all_terms.py [--procs 4] [--pdb-dir <directory of .ent f
 the earlier phases and read the structure list from `results/phase9_pdb_population.csv`; without
 `--pdb-dir` only the synthetic parts run. The three scripts import from `phase1_closure.py`,
 `phase5_theory_v2_schedule.py` and each other, so they are run from `scripts/`.
+## Additions in v1.6 (3 Dec 2026): the sharp bound on c, and one group identity
+
+Two results that close gaps left open at v1.5. Each was pre-registered in `prereg/` before its run;
+as before, the plan is internally pre-specified only and was not lodged in an external registry.
+Synthetic grids are simulations and are labelled as such in each script's docstring.
+
+| Script | What it does | Output (`results/`) | Pre-registration | Seed |
+|---|---|---|---|---|
+| `phase21_spectral_bound.py` | Proves and tests the sharp spectral bound on `q`: `q` is the Rayleigh quotient of the path-graph adjacency on the n-1 bonds, giving `-cos(pi/n) <= q <= cos(pi/n)` and so `sqrt(2) sin(pi/2n) <= c <= sqrt(2) cos(pi/2n)`, with the non-dominance side (`r < sqrt(2) sin(pi/2n)` implies `share < 1/2`) now proved rather than measured. Re-checks the v1.5 deposited draws against the bound as well as fresh ones | `phase21_deposited_bound.csv`, `phase21_fresh_bound.csv`, `phase21_extremes.csv`, `phase21_ascent.csv`, `phase21_slack_by_n.csv` | `PREREGISTRATION_q_spectral_bound_03Dec2026.md` (QB1-QB7) | 20261218 |
+| `phase22_group_identity.py` | Shows the bond-side `q` and the restraint-side `p` are one quantity: for any group of pairwise two-body distance terms, `norm(g_G)^2 = 2 (sum_k f_k^2)(1 + p_G)`, and for the sequential-bond group `p_bond = -q`, so `c = sqrt(1-q) = sqrt(1+p_bond)`. Also measures which energy terms the identity absorbs | `phase22_group_identity.csv` | `PREREGISTRATION_group_identity_03Dec2026.md` (UB1-UB7) | 20261219 |
+
+```
+python3 scripts/phase21_spectral_bound.py [--procs 4]
+python3 scripts/phase22_group_identity.py [--procs 4] [--pdb-dir <directory of .ent files>]
+```
+
+`phase21_spectral_bound.py` re-reads the deposited v1.5 result files from `results/` and does not
+regenerate them. Both scripts import from `phase1_closure.py`, `phase5_theory_v2_schedule.py` and
+`phase14_parameterfree_c.py`, so they are run from `scripts/`.
+
+The earlier refutation of the candidate bound `c <= sqrt(3/2)` is recorded as RC7 in the addendum to
+`prereg/PREREGISTRATION_parameterfree_02Dec2026.md`; `phase21` supersedes it with the proved bound.
