@@ -1,4 +1,4 @@
-# MacroPPI-Bench v1.6 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
+# MacroPPI-Bench v1.7 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23370597.svg)](https://doi.org/10.5281/zenodo.23370597)
 
@@ -154,3 +154,31 @@ regenerate them. Both scripts import from `phase1_closure.py`, `phase5_theory_v2
 
 The earlier refutation of the candidate bound `c <= sqrt(3/2)` is recorded as RC7 in the addendum to
 `prereg/PREREGISTRATION_parameterfree_02Dec2026.md`; `phase21` supersedes it with the proved bound.
+## Additions in v1.7 (4 Dec 2026): the Laplacian bracket, and two scripts that should have been here earlier
+
+| Script | What it does | Output (`results/`) | Pre-registration | Seed |
+|---|---|---|---|---|
+| `phase23_laplacian_bracket.py` | The restraint graph's Laplacian brackets the gradient share: with `C` the signed incidence matrix of the group, `norm(g_G)^2 = v^T (C^T C) v`, so `sqrt(lam_min/2) <= c_G <= sqrt(lam_max/2)` over the Laplacian's nonzero eigenvalues, together with the degree bound `c_G <= sqrt(max_terms (d_a + d_b)/2)` | `phase23_laplacian_bracket.csv`, `phase23_angle_and_lg4.csv`, `phase23_slack_by_group.csv`, `phase23_open_chain_c_amended.csv`, `phase23_open_chain_c_asregistered.csv` | `PREREGISTRATION_laplacian_bracket_03Dec2026.md` (LG0-LG9) | 20261220 |
+| `phase23b_nonbonded_groups.py` | Criterion LG10: the same identity on real nonbonded terms, all-atom heavy-atom coordinates. Force-field parameters are arbitrary by design, since the identity is parameter-free; this bears on functional form only and does not make the paper's measured shares all-atom | `phase23b_nonbonded_groups.csv` | same file, Amendment 2 | 20261221 |
+
+LG9 was amended before its run, and **both rules are reported**: `phase23_open_chain_c_amended.csv`
+under the amended rule and `phase23_open_chain_c_asregistered.csv` under the rule exactly as first
+registered, so the effect of the amendment is visible rather than hidden. The amendment and what had
+been seen when it was written are recorded in the pre-registration itself.
+
+### Two earlier scripts and their outputs, added here
+
+`phase12_regime_law.py` and `phase13_sampler_regime.py` are named in the Methods of the theory
+manuscript as the sources for the reduced form and its sampler test, but neither they nor their
+outputs had been deposited in any release up to v1.6. They are added here, with
+`phase12_regime_law.csv`, `phase12_regime_bins.csv`, `phase13_sampler_regime.csv` and
+`phase13_sampler_regime_steps.csv`. Nothing about them is new work; this release is where they
+become public. `phase13_sampler_regime.py` needs the same third-party CP-Composer code and
+checkpoints as `phase11_sampler_closure.py`.
+
+```
+python3 scripts/phase23_laplacian_bracket.py [--procs 4] [--pdb-dir DIR] [--chains-csv F]
+python3 scripts/phase23b_nonbonded_groups.py --pdb-dir DIR [--procs 4]
+python3 scripts/phase12_regime_law.py
+python3 scripts/phase13_sampler_regime.py
+```
