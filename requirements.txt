@@ -1,3 +1,9 @@
 numpy>=1.24
+scipy>=1.10
+pandas>=2.0
 matplotlib>=3.7
 requests>=2.31
+# Optional:
+#   torch                 only for phase10_latent_closure.py, phase11_sampler_closure.py and
+#                         phase13_sampler_regime.py (with the third-party CP-Composer code)
+#   pytest                to run tests/

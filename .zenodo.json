@@ -1,31 +1,32 @@
 {
-  "title": "MacroPPI-Bench: data and code for \"Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test\"",
+  "title": "MacroPPI-Bench: data and code for \"Data Science and Graph-Spectral Analysis of Ring-Closure Gradient Shares in Macrocycle Diffusion\"",
   "upload_type": "dataset",
-  "version": "1.7",
-  "publication_date": "2026-12-04",
+  "version": "1.8",
+  "publication_date": "2026-12-25",
   "license": "cc-by-4.0",
   "access_right": "open",
   "creators": [
     {
       "name": "Thakar, Sambhaji Balaso",
       "orcid": "0000-0002-0423-2015",
-      "affiliation": "Advanced Data Science and Gen AI Unit, Aditya BioNova Analytics, Kolhapur, Maharashtra, India"
+      "affiliation": "Advanced Bioinformatics, Data Science and Generative AI Unit, Aditya BioNova Analytics, Haroli, Kolhapur, Maharashtra, India"
     },
     {
       "name": "Ghorpade, Pradnya Namdev",
       "orcid": "0000-0001-6593-825X",
-      "affiliation": "Advanced Data Science and Gen AI Unit, Aditya BioNova Analytics, Kolhapur, Maharashtra, India"
+      "affiliation": "Advanced Bioinformatics, Data Science and Generative AI Unit; Oncology Clinical Trial Analytics & Research Unit, Aditya BioNova Analytics, Haroli, Kolhapur, Maharashtra, India"
     }
   ],
-  "description": "<p>Curated benchmark, analysis code and generated results for the study <em>Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test</em>. Contains MacroPPI-Bench Tier 1 (10 named designs with published affinities; the 65 synthesised designs and 26 binders across 6 protein targets are tallied in the manuscript from the three source papers); a per-design table joining all 77 designs of the RFpeptides campaign to their published in-silico filter scores, synthesis status and binding outcome; the closure-share gradient diagnostic and its pre-specified decision rule (internal plan, not externally registered) applied to head-to-tail, disulfide and bicycle topologies; the within-target retrospective evaluation of the four published selection filters; a closed-form law for the closure share with its tests (89 real macrocycles from the PDB, identification bounds for the untested designs, and tests through the latent space and along the sampler trajectories of a published model). Pure Python 3 with NumPy and Matplotlib; no GPU, licensed software or force-field package required. All stochastic steps are seeded and reruns reproduce the deposited outputs exactly.</p>",
+  "description": "<p>Data, analysis code and generated results for the study <em>Data Science and Graph-Spectral Analysis of Ring-Closure Gradient Shares in Macrocycle Diffusion</em>. The study derives, with no fitted parameter, the share of an energy-guidance gradient taken by ring-closure restraints on a noised macrocycle, reduces it to one dimensionless regime variable whose constant is an identity bounded by the path-graph spectrum, and brackets any restraint group's share by its restraint-graph Laplacian. This archive contains the scripts, dated plan files (internally pre-specified, not lodged in an external registry) and result tables for every test of that derivation: synthetic noised rings and open chains, 89 head-to-tail macrocycles from the 1 January 2024 wwPDB snapshot, a prospective test on structures released on or after 1 January 2026 (live wwPDB archive, 25 December 2026) together with the two earlier prospective attempts that were not evaluable, all-atom nonbonded groups, and the latent space and reverse-diffusion trajectories of the published CP-Composer model (whose code and checkpoints are not redistributed). It also contains the scripts that draw the manuscript's four figures, the gradient and classifier test suites, and the Phase 1 notebook. The same deposit carries an affinity-labelled benchmark of synthesised de novo macrocyclic designs with per-design in-silico filter scores for one campaign and a retrospective evaluation of those filters, which are reported separately and are not used in this study's argument. Python 3 with NumPy, SciPy, pandas and Matplotlib; PyTorch is needed only for the three autoencoder and sampler scripts. No GPU, licensed software or force-field package is required. Stochastic steps are seeded in each script's recorded command line.</p>",
   "keywords": [
+    "guided diffusion",
+    "molecular mechanics",
+    "gradient decomposition",
+    "restraint potentials",
+    "cyclic peptides",
+    "graph Laplacian",
     "macrocyclic peptides",
-    "diffusion models",
-    "de novo binder design",
-    "protein-protein interactions",
-    "energy guidance",
-    "benchmark",
-    "negative result"
+    "benchmark"
   ],
   "language": "eng"
 }

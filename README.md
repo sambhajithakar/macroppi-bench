@@ -1,10 +1,15 @@
-# MacroPPI-Bench v1.7 — data and code for *Generative AI for Macrocyclic Peptides at Cancer and Other Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*
+# MacroPPI-Bench v1.8 — data and code for *Data Science and Graph-Spectral Analysis of Ring-Closure Gradient Shares in Macrocycle Diffusion*
+
+Earlier releases (up to v1.7) accompanied *Generative AI for Macrocyclic Peptides at Cancer and Other
+Interfaces: One Refuted Mechanism and One Inconclusive Filter Test*; everything they deposited is still
+here, and the sections below for v1.3 onwards describe the theory work in the order it was added.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23370597.svg)](https://doi.org/10.5281/zenodo.23370597)
 
-This archive contains everything needed to reproduce every number, table and figure in the
-manuscript. It is pure Python 3 (NumPy, Matplotlib, pandas). No GPU, no force-field package and
-no licensed software are required; the full set of analyses runs in minutes on a laptop CPU.
+This archive contains the code and result tables behind the numbers, tables and figures in the
+manuscript; the few things it cannot contain are listed under v1.8 below. It is Python 3 with NumPy, SciPy, pandas and Matplotlib (`requirements.txt`); PyTorch is
+needed only by the three autoencoder and sampler scripts. No GPU, no force-field package and no
+licensed software are required.
 
 ## Contents
 
@@ -182,3 +187,56 @@ python3 scripts/phase23b_nonbonded_groups.py --pdb-dir DIR [--procs 4]
 python3 scripts/phase12_regime_law.py
 python3 scripts/phase13_sampler_regime.py
 ```
+## Additions in v1.8 (25 Dec 2026): the theory paper's complete deposit, and a correction to v1.7
+
+This release accompanies *Data Science and Graph-Spectral Analysis of Ring-Closure Gradient Shares in
+Macrocycle Diffusion*. It adds no new analysis of the earlier results and changes none of the
+deposited result files; it adds files that the manuscript relies on and that no earlier release
+contained.
+
+**Correction to v1.7.** The v1.7 release note said that every data and code file named in the theory
+manuscript was present as of that release. That was not true: `phase18_tight_bound.py` and
+`results/phase18_tight_bound.csv`, the script that draws the regime figure, and the plan files and
+tables of the prospective tests were missing. They are added here.
+
+| Script | What it does | Output (`results/`) | Plan file (`prereg/`) | Seed |
+|---|---|---|---|---|
+| `phase18_tight_bound.py` | The candidate bound `c <= sqrt(3/2)` (refuted, RC7) and the strain-correlation limit, on synthetic rings and chains and on the deposited macrocycles; its draws enter Section 4.8 through `phase21_deposited_bound.csv` | `phase18_tight_bound.csv` | `PREREGISTRATION_parameterfree_02Dec2026.md`, addendum (RC7-RC9) | 20261216 |
+| `phase15_prospective_pdb.py` | First prospective test, name filter, wwPDB AWS snapshot 20260101, entries after 1 Jan 2024: 7 structures, below the floor of 20, so **not evaluable** | `phase15_prospective.csv`, `phase15_clusters.csv` | `PREREGISTRATION_prospective_02Dec2026.md` (RP1-RP5) | 20261214 |
+| `phase16_prospective_wide.py` | Second prospective test, geometry first, same snapshot and window: 16 structures after one per sequence, **not evaluable** | `phase16_prospective_wide.csv`, `phase16_clusters.csv` | `PREREGISTRATION_prospective_wide_02Dec2026.md` (RW1-RW6) | 20261215 |
+| `phase17_independence.py` | Sequence clusters by Needleman-Wunsch identity with complete linkage, replacing the LCS/single-linkage method of RP5 and RW6; descriptive | `phase17_independence.csv` | none (descriptive) | deterministic |
+| `phase24_prospective_live.py` | Third prospective test, live wwPDB archive as served on 25 Dec 2026, entries released on or after 1 Jan 2026, thresholds and floor copied from Phase 16: 46 structures in 21 sequence clusters | `phase24_prospective_live.csv`, `phase24_clusters.csv` | `PREREGISTRATION_prospective_live_25Dec2026.md` (LP1-LP6) | 20261225 |
+| `figure6_regime.py` | Draws the regime figure (Figure 2 of the theory manuscript) from `phase12_regime_law.csv` and `phase13_sampler_regime_steps.csv` | figure only | none | none |
+
+```
+python3 scripts/phase18_tight_bound.py [--procs 4] [--pdb-dir <directory of .ent files>]
+python3 scripts/phase24_prospective_live.py --ids candidates.txt [--procs 8]
+python3 scripts/figure6_regime.py --results results --outdir <output directory>
+python3 scripts/make_figures.py --gradients results/experiment_a_gradient_decomposition.csv \
+    --chemistries results/experiment_b1_chemistries.csv --outdir <output directory>
+```
+
+The two earlier prospective attempts stay **not evaluable**; the third is a new test over a later,
+disjoint release window and is not pooled with them. Its plan file explains why a third look was
+registered and what was copied unchanged from Phase 16.
+
+**Figures.** The four figures of the theory manuscript are drawn by deposited scripts: Figure 1 by
+`figure5_law_bounds.py` (its `figure4_law` output is byte-identical to the manuscript's Figure 1 PDF),
+Figure 2 by `figure6_regime.py`, and Figures 3 and 4 by `make_figures.py`, updated here to the
+23 Dec 2026 version whose in-figure labels say "plan file" rather than "pre-registered". The
+manuscript's PDF copies of Figures 3 and 4 are 6.8 in wide, while `make_figures.py` writes 7.0 in
+PNGs, so a redraw matches in content but not in page size.
+
+**Also added.** `notebooks/phase1_closure_hypothesis.ipynb`, the notebook form of the Phase 1
+diagnostic. `requirements.txt` now lists SciPy and pandas, which several scripts import and the
+file previously omitted.
+
+**What this archive cannot hold.**
+- `phase24_prospective_live.py` takes the candidate list (1,859 entry identifiers returned by
+  `search.rcsb.org` on 25 Dec 2026 for protein entities of 8 to 60 residues released on or after
+  1 Jan 2026) as `--ids`. That list is not in this deposit, and the live archive changes, so a rerun today
+  draws a somewhat different candidate set; `phase24_prospective_live.csv` records every structure
+  that was measured.
+- Coordinates are not redistributed; the scripts fetch them from the wwPDB.
+- The CP-Composer code and checkpoints used by `phase10`, `phase11` and `phase13` are third-party
+  and are obtained from their authors' repository.

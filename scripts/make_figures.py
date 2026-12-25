@@ -54,7 +54,9 @@ RC = {
 PALETTE = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9"]
 MARKERS = ["o", "s", "^", "D", "v", "P"]
 
-# Pre-registered decision rule for the closure share (Section 3.4).
+# Decision rule for the closure share, written to a dated plan file before the run
+# (Section 3.4). The in-figure labels say "plan file", which is what the manuscript
+# claims; "pre-registered" would assert an external registry we never used.
 REFUTED_BAND = 0.2
 PROCEED_BAND = 0.5
 
@@ -85,8 +87,8 @@ def figure1(rows, out):
     ax.axhspan(0, REFUTED_BAND, color="0.90", zorder=0)
     ax.axhline(REFUTED_BAND, color="0.45", ls=":", lw=0.8)
     ax.axhline(PROCEED_BAND, color="crimson", ls="--", lw=0.9)
-    ax.text(0.40, 0.035, "pre-registered: refuted", fontsize=5.5, color="0.30")
-    ax.text(0.02, PROCEED_BAND + 0.02, "pre-registered: proceed", fontsize=5.5,
+    ax.text(0.40, 0.035, "plan file: refuted", fontsize=5.5, color="0.30")
+    ax.text(0.02, PROCEED_BAND + 0.02, "plan file: proceed", fontsize=5.5,
             color="crimson")
     for i, (name, rs) in enumerate(sorted(groups.items())):
         t = [float(r["t"]) for r in rs]
@@ -140,7 +142,7 @@ def figure2(rows, out):
     ax.axhspan(0, REFUTED_BAND, color="0.90", zorder=0)
     ax.axhline(REFUTED_BAND, color="0.45", ls=":", lw=0.8)
     ax.axhline(PROCEED_BAND, color="crimson", ls="--", lw=0.9)
-    ax.text(0.02, PROCEED_BAND + 0.02, "pre-registered: proceed", fontsize=5.5,
+    ax.text(0.02, PROCEED_BAND + 0.02, "plan file: proceed", fontsize=5.5,
             color="crimson")
     for i, topo in enumerate(order):
         # average the structures sharing a topology at each time point
@@ -160,7 +162,7 @@ def figure2(rows, out):
     ax = axes[1]
     width = 0.36
     xs = range(len(order))
-    # Averaged over the pre-registered window t in [0.3, 0.9]. The per-restraint
+    # Averaged over the pre-specified window t in [0.3, 0.9]. The per-restraint
     # figure is the mean of each structure's own group/n ratio, not the ratio of
     # the means: structures within a topology carry different restraint counts
     # (one disulfide in SFTI-1, three in kalata B1), so the two differ. This is
